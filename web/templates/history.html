@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}阅读记录 · 图书发现{% endblock %}
+{% block content %}
+<p class="eyebrow">YOUR COLLECTION</p><h1>最近浏览的书</h1>
+<p class="muted">记录每一次阅读发现，♥ 表示你喜欢的图书。</p>
+<div class="history-list">
+  {% for book in books %}
+  <a href="{{ url_for('book', book_id=book.id) }}"><span class="history-id">{{ '%02d'|format(book.id) }}</span><div><h3>{{ book.title }}</h3><p class="muted">{{ book.authors }} · {{ book.categories }}</p></div><span class="heart">{{ '♥' if book.id in liked else '→' }}</span></a>
+  {% else %}<p class="empty">还没有浏览记录。<a href="{{ url_for('index') }}">去发现图书 →</a></p>{% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block title %}{{ book.title }} · 图书发现{% endblock %}
+{% block content %}
+<a class="back" href="{{ url_for('index') }}">← 返回书库</a>
+<section class="book-detail">
+  <div class="poster book-cover tone-{{ book.id % 5 }}"><span class="poster-number">BOOK / {{ book.id }}</span><span class="cover-title">{{ book.title }}</span><span class="poster-caption">{{ book.authors }}</span></div>
+  <div>
+    <p class="eyebrow">YOUR NEXT READ</p>
+    <h1>{{ book.title }}</h1>
+    {% if book.subtitle %}<p>{{ book.subtitle }}</p>{% endif %}
+    <p class="muted genres">{{ book.authors }}{% if book.categories %} · {{ book.categories|replace('|', ' / ') }}{% endif %}</p>
+    <dl class="book-facts">
+      {% if book.published_year %}<div><dt>出版年份</dt><dd>{{ book.published_year }}</dd></div>{% endif %}
+      {% if book.isbn13 %}<div><dt>ISBN</dt><dd>{{ book.isbn13 }}</dd></div>{% endif %}
+      {% if book.average_rating %}<div><dt>评分</dt><dd>{{ '%.2f'|format(book.average_rating) }} / 5{% if book.ratings_count %} · {{ book.ratings_count }} 条评价{% endif %}</dd></div>{% endif %}
+      {% if book.num_pages %}<div><dt>页数</dt><dd>{{ book.num_pages }}</dd></div>{% endif %}
+    </dl>
+    {% if current_user %}
+    <form method="post" action="{{ url_for('like', book_id=book.id) }}">
+      <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+      <input type="hidden" name="liked" value="{{ 'no' if liked else 'yes' }}">
+      <button>{{ '♥ 已喜欢 · 取消' if liked else '♡ 喜欢这本书' }}</button>
+    </form>
+    <p class="muted">喜欢记录会用于更新你的图书推荐。</p>
+    {% else %}<a class="small-button" href="{{ url_for('login') }}">登录以收藏</a>{% endif %}
+  </div>
+</section>
+<section class="book-description"><h2>内容简介</h2><p>{{ book.description or '这本书暂未提供简介。' }}</p></section>
+{% endblock %}

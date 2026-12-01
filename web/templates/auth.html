@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}{{ '创建账号' if registering else '登录' }} · 图书发现{% endblock %}
+{% block content %}
+<section class="auth-panel">
+  <p class="eyebrow">YOUR READING SPACE</p>
+  <h1>{{ '创建账号' if registering else '欢迎回来' }}</h1>
+  <p class="muted">保存阅读记录，收藏你喜欢的图书。</p>
+  <form method="post" class="stack">
+    <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+    <label for="username">用户名</label>
+    <input id="username" name="username" minlength="3" maxlength="32" autocomplete="username" required value="{{ request.form.get('username', '') }}">
+    <label for="password">密码{% if registering %}（至少 8 个字符）{% endif %}</label>
+    <input id="password" name="password" type="password" maxlength="128" autocomplete="{{ 'new-password' if registering else 'current-password' }}" required {% if registering %}minlength="8"{% endif %}>
+    {% if registering %}
+    <label for="confirm">确认密码</label>
+    <input id="confirm" name="confirm" type="password" autocomplete="new-password" required>
+    {% endif %}
+    <button>{{ '创建账号' if registering else '登录' }}</button>
+  </form>
+  <p class="muted">{% if registering %}已有账号？<a href="{{ url_for('login') }}">去登录</a>{% else %}还没有账号？<a href="{{ url_for('register') }}">创建一个</a>{% endif %}</p>
+</section>
+{% endblock %}

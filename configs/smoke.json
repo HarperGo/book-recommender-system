@@ -1,0 +1,17 @@
+{
+  "algorithm": "ddpg",
+  "user_num": 3,
+  "item_num": 30,
+  "embedding_dim": 8,
+  "hidden_dim": 16,
+  "actor_lr": 0.001,
+  "critic_lr": 0.001,
+  "state_repr_lr": 0.001,
+  "buffer_capacity": 100,
+  "batch_size": 4,
+  "warmup_steps": 4,
+  "episodes": 3,
+  "max_steps": 6,
+  "save_every": 3,
+  "seed": 42
+}

@@ -1,0 +1,40 @@
+:root { color-scheme: light; --paper:#f7f6f2; --ink:#242923; --muted:#74796f; --line:#dfE2d8; --accent:#46694c; }
+* { box-sizing:border-box; }
+body { margin:0; background:var(--paper); color:var(--ink); font:15px/1.65 system-ui,-apple-system,"Segoe UI","Microsoft YaHei",sans-serif; }
+a { color:inherit; text-decoration:none; }
+button,input { font:inherit; }
+button,.small-button { cursor:pointer; border:1px solid var(--accent); border-radius:7px; padding:10px 21px; background:var(--accent); color:white; white-space:nowrap; }
+button:hover,.small-button:hover { filter:brightness(.92); }
+input { min-width:0; border:1px solid var(--line); border-radius:7px; padding:10px 13px; background:#fffefa; color:var(--ink); }
+input:focus { outline:2px solid #849e80; outline-offset:2px; }
+a:focus-visible,button:focus-visible { outline:2px solid var(--accent); outline-offset:5px; }
+.header { max-width:1240px; margin:auto; padding:25px 40px; border-bottom:1px solid var(--line); display:flex; justify-content:space-between; align-items:center; gap:20px; }
+.brand { font-size:21px; font-weight:700; letter-spacing:1px; white-space:nowrap; }.brand-icon { color:var(--accent); margin-right:5px; }
+nav { display:flex; gap:23px; align-items:center; flex-wrap:wrap; font-size:14px; }nav>a:hover { color:var(--accent); }
+.inline { display:inline; }.text-button { border:0; padding:0; color:var(--muted); background:none; }.username { color:var(--muted); }.small-button { display:inline-block; font-size:14px; padding:7px 15px; }
+.main { max-width:1160px; margin:auto; padding:30px 0 70px; min-height:80vh; }
+.intro { padding:32px 0 30px; }.eyebrow { color:var(--accent); font-size:11px; font-weight:700; letter-spacing:2px; margin-bottom:10px; }
+h1 { font-size:clamp(28px,3.4vw,44px); line-height:1.3; letter-spacing:-1px; margin:12px 0 15px; font-weight:650; }h2 { font-size:21px; margin:0; }h3 { margin:15px 0 4px; font-size:16px; font-weight:600; }p { margin:8px 0; }.muted { color:var(--muted); font-size:14px; }
+.search { display:flex; gap:10px; margin-top:23px; max-width:520px; }.search input { flex:1; }
+.profile-panel { border:1px solid var(--line); background:#eeF0e7; padding:17px 22px; border-radius:9px; display:flex; justify-content:space-between; align-items:center; gap:20px; }.profile-panel p { font-size:13px; margin-bottom:0; }.profile-form { display:flex; gap:8px; }.profile-form input { width:120px; }.secondary { background:transparent; color:var(--accent); }
+.section-title { display:flex; justify-content:space-between; align-items:center; margin:32px 0 21px; }
+.book-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:28px 26px; }
+.book-card { min-width:0; }.book-card:hover .poster { transform:translateY(-4px); box-shadow:0 12px 24px #24292318; }.book-card h3,.book-card p { overflow-wrap:anywhere; }.book-card p { margin:0; font-size:12px; }
+.poster { height:250px; border-radius:9px; padding:23px; display:flex; flex-direction:column; justify-content:space-between; position:relative; overflow:hidden; transition:transform .18s,box-shadow .18s; background:#dce5db; color:#38563d; }
+.poster::after { content:""; position:absolute; width:205px; height:205px; border:1px solid currentColor; opacity:.16; border-radius:50%; right:-35px; bottom:0; }
+.poster-number { font-size:13px; letter-spacing:2px; opacity:.7; }.poster-mark { align-self:center; font-size:76px; line-height:1; opacity:.8; }.poster-caption { font-size:9px; letter-spacing:3px; opacity:.7; }
+.tone-1 { background:#e8decd; color:#856445; }.tone-2 { background:#dce3e7; color:#4d6978; }.tone-3 { background:#e6dcd9; color:#855d56; }.tone-4 { background:#e1e0d2; color:#777346; }
+.auth-panel { max-width:420px; margin:45px auto; }.auth-panel h1 { font-size:32px; }.stack { display:flex; flex-direction:column; gap:9px; margin:26px 0; }.stack button { margin-top:16px; }.stack label { margin-top:8px; font-size:14px; }
+.notice { background:#e6eddf; border:1px solid #c9d6c0; padding:12px 18px; border-radius:7px; }.back { display:inline-block; color:var(--muted); margin:20px 0; }
+.book-detail { display:grid; grid-template-columns:minmax(220px,330px) 1fr; gap:55px; align-items:center; margin:14px 0; }.book-detail .poster { height:420px; }.book-detail .poster-mark { font-size:120px; }.book-detail h1 { font-size:36px; }.genres { margin:18px 0 30px; }
+.history-list { margin-top:30px; }.history-list>a { display:flex; gap:25px; align-items:center; padding:20px 5px; border-top:1px solid var(--line); }.history-list h3 { margin:0; }.history-id { color:var(--muted); width:38px; }.heart { margin-left:auto; color:var(--accent); }.empty { grid-column:1/-1; color:var(--muted); padding:35px 0; }
+footer { border-top:1px solid var(--line); padding:23px; text-align:center; font-size:12px; color:var(--muted); }.sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px; overflow:hidden; clip:rect(0,0,0,0); border:0; }
+@media(max-width:1240px) { .main { padding-left:40px; padding-right:40px; } }
+@media(max-width:720px) { .header { padding:18px 22px; flex-wrap:wrap; }nav { gap:16px; }.main { padding:15px 22px 45px; }.intro { padding-top:18px; }.book-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:24px 16px; }.poster { height:210px; padding:16px; }.poster-caption { font-size:7px; letter-spacing:1px; }.profile-panel { align-items:flex-start; flex-direction:column; gap:14px; }.profile-form { width:100%; }.profile-form input { flex:1; }.book-detail { grid-template-columns:1fr; gap:25px; }.book-detail .poster { max-width:330px; }.book-detail h1 { font-size:28px; } }
+@media(prefers-reduced-motion:reduce) { .poster { transition:none; } }
+.cover-title { font-size:27px; font-weight:650; line-height:1.4; max-width:90%; overflow-wrap:anywhere; z-index:1; }
+.book-detail .cover-title { font-size:34px; }
+.book-cover .poster-caption { letter-spacing:1px; }
+.book-facts { margin:20px 0; font-size:14px; }.book-facts div { display:flex; gap:18px; margin:6px 0; }.book-facts dt { color:var(--muted); min-width:60px; }.book-facts dd { margin:0; }
+.book-description { max-width:850px; margin-top:36px; }.book-description p { white-space:pre-line; line-height:1.9; margin-top:18px; }
+.reader-profile { margin-top:18px; align-items:center; flex-wrap:wrap; }

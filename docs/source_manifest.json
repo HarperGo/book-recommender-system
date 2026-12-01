@@ -1,0 +1,102 @@
+{
+  "date": "2026-11-30",
+  "purpose": "Local historical sources used for organization, not an authorship claim",
+  "sources": [
+    {
+      "path": "my-master/my-master/actor.py",
+      "sha256": "9d386e3d9d0702952fb4f8f4b1ee4e13c61a2c5c0d4fcc875c368f3e9f460661"
+    },
+    {
+      "path": "my-master/my-master/agent.py",
+      "sha256": "7bf3a4ca03f3bc0bc35a9908e8af60de67c37559775b2990de97fea90664f023"
+    },
+    {
+      "path": "my-master/my-master/critic.py",
+      "sha256": "c5d8abee6533ded47070a5405b8377670e82384af245765c611d41dac8057bc8"
+    },
+    {
+      "path": "my-master/my-master/env.py",
+      "sha256": "2a80aa480842908e2d49508cdfaf9c52bd71286869d179e17dfff0361e6ce9bd"
+    },
+    {
+      "path": "my-master/my-master/evaluation.py",
+      "sha256": "12b2c885cab02e7e766af0383518467bb0623d94be1cb41673b7dc005d401a02"
+    },
+    {
+      "path": "my-master/my-master/params.py",
+      "sha256": "ea6967b710529fbe5fe2ac3e19ea09f9d4f03a6aa9b65e390f684f95b89655bf"
+    },
+    {
+      "path": "my-master/my-master/preprocess_data.py",
+      "sha256": "01089d34d0b27ee3592a1ba6fdc5046d95812f4d34abf2af6fde56ef6d351624"
+    },
+    {
+      "path": "my-master/my-master/replay_buffer.py",
+      "sha256": "2e574ded95beca25331d1a2080eb8aa03e1ce5d05a51b36bc554171b4140d511"
+    },
+    {
+      "path": "my-master/my-master/state_repr.py",
+      "sha256": "153879ff530ad6ac271daff09be3df71a48f1a42e0aa5516005b52dd7fdc93e7"
+    },
+    {
+      "path": "my-master/my-master/train_wandb.py",
+      "sha256": "341dd93da9a6a8dfdd8b92b18274275732b262473dbb8d58c614adf6700ac029"
+    },
+    {
+      "path": "my-master/my-master/train_tensorboard.py",
+      "sha256": "ac630497897c0564baf1d1b91a2205824a6bc38a049533703b731bb1dfd845aa"
+    },
+    {
+      "path": "my-master/my-master/utils.py",
+      "sha256": "eb13a974b3e96e2b1ab9c234433388bb05c167b2cd31e6e33619a4f5a6b90641"
+    },
+    {
+      "path": "my-master-TD3/my-master/actor.py",
+      "sha256": "9d386e3d9d0702952fb4f8f4b1ee4e13c61a2c5c0d4fcc875c368f3e9f460661"
+    },
+    {
+      "path": "my-master-TD3/my-master/agent.py",
+      "sha256": "cda4b5f785fdaf900f44a3282a302cbf2af844e6d747b544b58b7f56753f8bc0"
+    },
+    {
+      "path": "my-master-TD3/my-master/critic.py",
+      "sha256": "cfbe7c0df590bb7d11a324ee7e27182a70e4d242c5da7583f771a8db6248e746"
+    },
+    {
+      "path": "my-master-TD3/my-master/env.py",
+      "sha256": "2a80aa480842908e2d49508cdfaf9c52bd71286869d179e17dfff0361e6ce9bd"
+    },
+    {
+      "path": "my-master-TD3/my-master/evaluation.py",
+      "sha256": "55360a30f939356530b5cbc71dafa99fa91e63b11f6f53893fb3cbb950c6cd3c"
+    },
+    {
+      "path": "my-master-TD3/my-master/params.py",
+      "sha256": "cfd2eebe16c9d005c183266fa50b21a9fd6db3f0a1177d358e9ba077a08a57bc"
+    },
+    {
+      "path": "my-master-TD3/my-master/preprocess_data.py",
+      "sha256": "01089d34d0b27ee3592a1ba6fdc5046d95812f4d34abf2af6fde56ef6d351624"
+    },
+    {
+      "path": "my-master-TD3/my-master/replay_buffer.py",
+      "sha256": "2e574ded95beca25331d1a2080eb8aa03e1ce5d05a51b36bc554171b4140d511"
+    },
+    {
+      "path": "my-master-TD3/my-master/state_repr.py",
+      "sha256": "153879ff530ad6ac271daff09be3df71a48f1a42e0aa5516005b52dd7fdc93e7"
+    },
+    {
+      "path": "my-master-TD3/my-master/train_wandb.py",
+      "sha256": "cdc8cfa098a9b2e505263a95019a2cb3238e7bea7467a09fd863d0af2f778584"
+    },
+    {
+      "path": "my-master-TD3/my-master/train_tensorboard.py",
+      "sha256": "ac630497897c0564baf1d1b91a2205824a6bc38a049533703b731bb1dfd845aa"
+    },
+    {
+      "path": "my-master-TD3/my-master/utils.py",
+      "sha256": "eb13a974b3e96e2b1ab9c234433388bb05c167b2cd31e6e33619a4f5a6b90641"
+    }
+  ]
+}

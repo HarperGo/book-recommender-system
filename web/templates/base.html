@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}图书发现{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <header class="header">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-icon">◈</span> 图书发现</a>
+    <nav aria-label="主导航">
+      <a href="{{ url_for('index') }}">探索</a>
+      {% if current_user %}
+      <a href="{{ url_for('history') }}">浏览历史</a>
+      <span class="username">{{ current_user.username }}</span>
+      <form method="post" action="{{ url_for('logout') }}" class="inline">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <button class="text-button">退出</button>
+      </form>
+      {% else %}
+      <a href="{{ url_for('login') }}">登录</a>
+      <a class="small-button" href="{{ url_for('register') }}">创建账号</a>
+      {% endif %}
+    </nav>
+  </header>
+  <main class="main">
+    {% for message in get_flashed_messages() %}<p class="notice" role="status">{{ message }}</p>{% endfor %}
+    {% block content %}{% endblock %}
+  </main>
+  <footer>发现下一本值得读的书。</footer>
+</body>
+</html>

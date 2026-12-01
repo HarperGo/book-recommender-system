@@ -1,0 +1,174 @@
+{
+  "data": {
+    "filename": "ratings.dat",
+    "sha256": "506d64ca44484487c11dc2d9a28de5c54948213e6b96285e298afe28d6ea4e0f",
+    "train_ratio": 0.8
+  },
+  "protocol": "static-full-catalog-v1",
+  "note": "Checkpoint re-evaluation; checkpoint training histories and hyperparameter selection are not independently audited. Random seeds apply only to the random baseline, not RL retraining.",
+  "results": {
+    "ddpg": {
+      "protocol": "static-full-catalog-v1",
+      "positive_threshold": "rating > 3",
+      "candidate_policy": "observed catalog minus user's training interactions",
+      "history_policy": "last positive training interactions; no held-out feedback",
+      "evaluated_users": 5975,
+      "skipped_users_without_positives": 65,
+      "metrics": {
+        "ndcg@5": 0.05139984565306084,
+        "recall@5": 0.014501578258599365,
+        "ndcg@10": 0.0514859251061168,
+        "recall@10": 0.026182983691871844
+      },
+      "checkpoint": {
+        "filename": "legacy-ddpg.pt",
+        "sha256": "867240d29667e01e63c8355321ddd728d0815aef90812123e7d227ee4499292d"
+      },
+      "config": {
+        "algorithm": "ddpg",
+        "user_num": 6040,
+        "item_num": 3952,
+        "embedding_dim": 64,
+        "hidden_dim": 64,
+        "history_size": 5,
+        "actor_lr": 1e-05,
+        "critic_lr": 1e-05,
+        "state_repr_lr": 1e-05,
+        "gamma": 0.8,
+        "tau": 0.001,
+        "exploration_std": 0.01,
+        "min_q": -10.0,
+        "max_q": 10.0,
+        "buffer_capacity": 1000000,
+        "batch_size": 64,
+        "warmup_steps": 1000,
+        "episodes": 10000,
+        "max_steps": 3000,
+        "save_every": 500,
+        "policy_delay": 2,
+        "target_noise_std": 0.2,
+        "noise_clip": 0.5,
+        "seed": 42
+      }
+    },
+    "td3": {
+      "protocol": "static-full-catalog-v1",
+      "positive_threshold": "rating > 3",
+      "candidate_policy": "observed catalog minus user's training interactions",
+      "history_policy": "last positive training interactions; no held-out feedback",
+      "evaluated_users": 5975,
+      "skipped_users_without_positives": 65,
+      "metrics": {
+        "ndcg@5": 0.0121825776142452,
+        "recall@5": 0.0034660003360487573,
+        "ndcg@10": 0.01292568996951762,
+        "recall@10": 0.006738040637606785
+      },
+      "checkpoint": {
+        "filename": "legacy-td3.pt",
+        "sha256": "a92b3aa2b479a68793948f0777f6bc3cf7ddb652f657c8d418b76e9d771aab53"
+      },
+      "config": {
+        "algorithm": "td3",
+        "user_num": 6040,
+        "item_num": 3952,
+        "embedding_dim": 64,
+        "hidden_dim": 64,
+        "history_size": 5,
+        "actor_lr": 0.0003,
+        "critic_lr": 0.0003,
+        "state_repr_lr": 0.0003,
+        "gamma": 0.99,
+        "tau": 0.001,
+        "exploration_std": 0.01,
+        "min_q": -10.0,
+        "max_q": 10.0,
+        "buffer_capacity": 1000000,
+        "batch_size": 128,
+        "warmup_steps": 1000,
+        "episodes": 10000,
+        "max_steps": 3000,
+        "save_every": 500,
+        "policy_delay": 2,
+        "target_noise_std": 0.2,
+        "noise_clip": 0.5,
+        "seed": 42
+      }
+    },
+    "popularity": {
+      "protocol": "static-full-catalog-v1",
+      "positive_threshold": "rating > 3",
+      "candidate_policy": "observed catalog minus user's training interactions",
+      "history_policy": "last positive training interactions; no held-out feedback",
+      "evaluated_users": 5975,
+      "skipped_users_without_positives": 65,
+      "metrics": {
+        "ndcg@5": 0.0959947527772316,
+        "recall@5": 0.026441407308524442,
+        "ndcg@10": 0.09338716823233721,
+        "recall@10": 0.047850751756229624
+      }
+    },
+    "random": {
+      "runs": [
+        {
+          "seed": 42,
+          "protocol": "static-full-catalog-v1",
+          "positive_threshold": "rating > 3",
+          "candidate_policy": "observed catalog minus user's training interactions",
+          "history_policy": "last positive training interactions; no held-out feedback",
+          "evaluated_users": 5975,
+          "skipped_users_without_positives": 65,
+          "metrics": {
+            "ndcg@5": 0.005884995993046029,
+            "recall@5": 0.0012003437561794968,
+            "ndcg@10": 0.0056001144140987716,
+            "recall@10": 0.0023405499785643215
+          }
+        },
+        {
+          "seed": 43,
+          "protocol": "static-full-catalog-v1",
+          "positive_threshold": "rating > 3",
+          "candidate_policy": "observed catalog minus user's training interactions",
+          "history_policy": "last positive training interactions; no held-out feedback",
+          "evaluated_users": 5975,
+          "skipped_users_without_positives": 65,
+          "metrics": {
+            "ndcg@5": 0.004504393163274247,
+            "recall@5": 0.0012089787169281827,
+            "ndcg@10": 0.0049692774203851904,
+            "recall@10": 0.002489045559768899
+          }
+        },
+        {
+          "seed": 44,
+          "protocol": "static-full-catalog-v1",
+          "positive_threshold": "rating > 3",
+          "candidate_policy": "observed catalog minus user's training interactions",
+          "history_policy": "last positive training interactions; no held-out feedback",
+          "evaluated_users": 5975,
+          "skipped_users_without_positives": 65,
+          "metrics": {
+            "ndcg@5": 0.005797414497706362,
+            "recall@5": 0.0015927430520325816,
+            "ndcg@10": 0.005881318967629446,
+            "recall@10": 0.0030072679881489703
+          }
+        }
+      ],
+      "mean": {
+        "ndcg@5": 0.005395601218008879,
+        "recall@5": 0.0013340218417134204,
+        "ndcg@10": 0.005483570267371136,
+        "recall@10": 0.00261228784216073
+      },
+      "std": {
+        "ndcg@5": 0.0006311927741450565,
+        "recall@5": 0.0001829774833844164,
+        "ndcg@10": 0.00038135010124318265,
+        "recall@10": 0.0002857968056772619
+      }
+    }
+  }
+}

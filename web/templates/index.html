@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+<section class="intro">
+  <p class="eyebrow">READ / EXPLORE / DISCOVER</p>
+  <h1>下一本，读点喜欢的。</h1>
+  <p class="muted">从作者、题材与故事出发，找到属于你的阅读灵感。</p>
+  <form class="search" method="get" action="{{ url_for('index') }}">
+    <label class="sr-only" for="q">搜索书名、作者或分类</label>
+    <input id="q" name="q" value="{{ query }}" placeholder="搜索书名、作者或分类…" maxlength="100">
+    <button>搜索</button>
+  </form>
+</section>
+{% if current_user %}
+<aside class="profile-panel">
+  <div><strong>你的阅读偏好</strong><p class="muted">为感兴趣的书点“喜欢”，我们会据此推荐相似的作者、题材与内容。</p></div>
+  <a class="small-button" href="{{ url_for('history') }}">查看阅读记录</a>
+</aside>
+{% if has_model %}
+<form method="post" action="{{ url_for('profile') }}" class="profile-form reader-profile">
+  <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+  <label for="profile_id">已有读者档案（可选）</label>
+  <input id="profile_id" name="profile_id" type="number" min="1" placeholder="例如 {{ profile_example }}" value="{{ current_user.profile_id or '' }}">
+  <button class="secondary">使用档案</button>
+</form>
+{% endif %}
+{% endif %}
+<div class="section-title">
+  <h2>{% if mode == 'search' %}搜索结果{% elif mode in ['personalized', 'content'] %}为你推荐{% else %}发现好书{% endif %}</h2>
+  <span class="muted">{{ books|length }} 本图书</span>
+</div>
+<div class="book-grid">
+  {% for book in books %}
+  <a class="book-card" href="{{ url_for('book', book_id=book.id) }}">
+    <div class="poster book-cover tone-{{ book.id % 5 }}"><span class="poster-number">{{ '%02d'|format(book.id) }}</span><span class="cover-title">{{ book.title }}</span><span class="poster-caption">{{ book.authors or 'READING COLLECTION' }}</span></div>
+    <h3>{{ book.title }}</h3><p class="muted">{{ book.authors }}{% if book.categories %} · {{ book.categories|replace('|', ' / ') }}{% endif %}</p>
+  </a>
+  {% else %}<p class="empty">{% if query %}没有找到相关图书，换个关键词试试。{% else %}暂时没有更多候选图书，可以通过搜索继续探索书库。{% endif %}</p>{% endfor %}
+</div>
+{% endblock %}
